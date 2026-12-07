@@ -91,14 +91,16 @@ figcaption { color: var(--muted); font-size: .875rem; }
 
 .intro {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(9rem, .29fr);
+    grid-template-columns: minmax(0, 35rem) auto;
     align-items: center;
-    gap: clamp(1.6rem, 6vw, 5rem);
-    padding-block: clamp(2.2rem, 5vw, 4rem);
+    gap: clamp(1rem, 4vw, 3rem);
+    padding-block: clamp(1.7rem, 4vw, 3.15rem);
 }
+.intro h1 { font-size: clamp(2.7rem, 2rem + 3vw, 4.25rem); }
+.intro h1 span { color: var(--accent); }
 .intro-copy > p {
-    max-width: 56ch;
-    margin-block: .8rem 0;
+    max-width: 44ch;
+    margin-block: .55rem 0;
     color: var(--muted);
     font-size: clamp(1rem, .94rem + .35vw, 1.17rem);
 }
@@ -108,12 +110,7 @@ figcaption { color: var(--muted); font-size: .875rem; }
 .intro-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 .portrait {
-    width: 100%;
-    max-width: 12rem;
-    padding: .4rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
+    width: clamp(6rem, 15vw, 11rem);
 }
 .portrait img {
     width: 100%;
@@ -122,22 +119,25 @@ figcaption { color: var(--muted); font-size: .875rem; }
     object-position: center 32%;
     border-radius: .6rem;
 }
-.portrait figcaption { padding: .5rem .2rem .05rem; }
 
 .home-section {
-    padding-block: clamp(2.4rem, 5.5vw, 4.75rem);
+    padding-block: clamp(1.4rem, 3.6vw, 2.75rem);
     border-top: 1px solid var(--line);
 }
-.home-section > h2 { margin-bottom: 1.5rem; }
-.flagship {
-    padding: clamp(1rem, 3.3vw, 2.25rem);
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--accent);
-    background: var(--surface);
+.home-section > h2 { margin-bottom: 1.1rem; }
+.flagship { padding-inline-start: 1rem; border-inline-start: 2px solid var(--accent); }
+.flagship h3 { font-size: clamp(1.4rem, 1.08rem + 1.4vw, 2.25rem); }
+.project-status { margin: .35rem 0 .6rem; color: var(--accent); font-weight: 700; }
+.project-lead { max-width: 64ch; margin-bottom: .6rem; }
+.design-details {
+    max-width: 42rem;
+    margin-top: .55rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
 }
-.project-status { margin-bottom: .55rem; color: var(--accent); font-weight: 700; }
-.flagship h3 { max-width: 24ch; font-size: clamp(1.75rem, 1.22rem + 2.1vw, 3rem); }
-.project-lead { max-width: 66ch; margin-block: .85rem 1.25rem; }
+.design-details figure { margin-block: .6rem; }
+.design-details p { color: var(--muted); }
 .concept {
     padding: clamp(.8rem, 2vw, 1.25rem);
     border: 1px solid var(--line);
@@ -178,7 +178,6 @@ figcaption { color: var(--muted); font-size: .875rem; }
 }
 .engineering-notes dt { font-weight: 700; }
 .engineering-notes dd { margin: 0; color: var(--muted); }
-.flagship .engineering-notes div:last-child { padding-bottom: 0; }
 .project-row {
     display: grid;
     grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
@@ -330,13 +329,12 @@ summary { color: var(--accent); font-weight: 700; cursor: pointer; }
 @media (max-width: 42rem) {
     .project-row, .contact-panel { grid-template-columns: 1fr; }
     .intro { gap: 1.8rem; }
-    .portrait { max-width: 9rem; }
     .hero-image-container img { aspect-ratio: 4 / 3; }
 }
 
 @media (max-width: 35rem) {
-    .intro { grid-template-columns: 1fr; gap: 1rem; }
-    .portrait { width: 7rem; }
+    .intro { align-items: start; grid-template-columns: minmax(0, 1fr) auto; }
+    .portrait { width: clamp(3.5rem, 15vw, 5rem); margin-top: .3rem; }
     .concept ol, .engineering-notes div { grid-template-columns: 1fr; }
     .concept li + li::before {
         inset: auto auto 100% 1.2rem;
@@ -348,6 +346,7 @@ summary { color: var(--accent); font-weight: 700; cursor: pointer; }
 }
 
 @media (max-width: 27rem) {
+    .intro h1 { font-size: clamp(2rem, 9vw, 2.7rem); }
     .site-bar { align-items: flex-start; flex-direction: column; }
     .site-nav a { min-height: 2.5rem; }
 }

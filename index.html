@@ -26,9 +26,9 @@
     <main id="main" class="shell" tabindex="-1">
         <section id="about" class="intro" aria-labelledby="intro-title">
             <div class="intro-copy">
-                <h1 id="intro-title">Hi, I’m Victor.</h1>
-                <p>I’m a junior engineering student at Texas Christian University with an electrical engineering focus (Class of 2028). I like building circuits from the ground up, from simulating the design to troubleshooting it on the bench.</p>
-                <p class="availability">Open to internships in power electronics, hardware, and embedded systems.</p>
+                <h1 id="intro-title">Hi, I’m <span>Victor.</span></h1>
+                <p>I study electrical engineering at TCU (2028). I build circuits and test them on the bench.</p>
+                <p class="availability">Open to internships in power electronics and embedded systems.</p>
                 <div class="intro-links">
                     <a href="mailto:victor.i.akanbi@tcu.edu">Email me</a>
                     <a href="https://www.linkedin.com/in/elevated-via">LinkedIn</a>
@@ -39,38 +39,28 @@
                     <source srcset="victor-akanbi-portrait.webp" type="image/webp">
                     <img src="profile.png" width="1024" height="1490" alt="Victor Akanbi">
                 </picture>
-                <figcaption>Fort Worth, TX</figcaption>
             </figure>
         </section>
 
         <section id="projects" class="home-section" aria-labelledby="projects-title">
             <h2 id="projects-title">Projects</h2>
             <article id="power-supply" class="flagship" aria-labelledby="power-supply-title">
-                <p class="project-status">In development</p>
                 <h3 id="power-supply-title">Intelligent Programmable DC Power Supply</h3>
-                <p class="project-lead">I’m developing a digitally controlled, non-isolated buck–boost supply that can take a 12–24 V DC input, with laptop adapter compatibility and adjustable output voltage and current as design goals.</p>
-                <figure class="concept">
-                    <ol aria-label="Proposed power path">
-                        <li><strong>12–24 V DC</strong><span>Target input range</span></li>
-                        <li><strong>Buck–boost stage</strong><span>Digitally controlled</span></li>
-                        <li><strong>Programmable DC</strong><span>Voltage and current settings</span></li>
-                    </ol>
-                    <figcaption>Concept diagram · Proposed power path</figcaption>
-                </figure>
-                <dl class="engineering-notes">
-                    <div>
-                        <dt>Design question</dt>
-                        <dd>Can adaptive switching frequency balance conversion efficiency, voltage ripple, and transient response as input and load conditions change?</dd>
-                    </div>
-                    <div>
-                        <dt>In development</dt>
-                        <dd>Power-stage architecture, MOSFET and passive selection, current limiting, short-circuit protection, and real-time voltage, current, and power monitoring.</dd>
-                    </div>
-                    <div>
-                        <dt>Next steps</dt>
-                        <dd>Validate the design in LTspice and Simulink, then move to PCB implementation.</dd>
-                    </div>
-                </dl>
+                <p class="project-status">In development</p>
+                <p class="project-lead">I’m designing a digitally controlled buck–boost supply with a 12–24 V DC input target and adjustable output voltage and current.</p>
+                <p class="project-lead">I’m exploring how switching frequency affects efficiency, ripple, and transient response. Next I’ll simulate the design in LTspice and Simulink before laying out the PCB.</p>
+                <details class="design-details">
+                    <summary>Design details</summary>
+                    <figure class="concept">
+                        <ol aria-label="Proposed power path">
+                            <li><strong>12–24 V DC</strong><span>Target input range</span></li>
+                            <li><strong>Buck–boost stage</strong><span>Digitally controlled</span></li>
+                            <li><strong>Programmable DC</strong><span>Voltage and current settings</span></li>
+                        </ol>
+                        <figcaption>Concept diagram · Proposed power path</figcaption>
+                    </figure>
+                    <p>The non-isolated design targets laptop adapter compatibility. I’m defining the power stage, MOSFET and passive selection, current limiting, short-circuit protection, and real-time voltage, current, and power monitoring.</p>
+                </details>
             </article>
 
             <article class="project-row">
@@ -86,7 +76,6 @@
                 <div>
                     <h3>Proximity Driven PID Motor Controller</h3>
                     <p>I built a contactless controller that uses ultrasonic distance sensing and an L293D motor driver. PID rate smoothing slows the motor as an object approaches the target point.</p>
-                    <p>To stabilize the fan at a fixed distance, I handled missed echoes, bounded sensor readings, and calculated the derivative from position changes.</p>
                     <a class="report-link" href="motor-speed-controller-project.html">Read the motor controller report</a>
                 </div>
             </article>
@@ -101,7 +90,6 @@
                 <div>
                     <h3>Automated Ambient Light Control System</h3>
                     <p>I built a circuit that dims an LED as the room gets brighter and turns it up as the room gets darker. An ATmega328P reads the light sensor and adjusts the output with PWM.</p>
-                    <p>I calibrated the thresholds in the Serial Monitor and tuned the loop to smooth out light sensor fluctuations.</p>
                     <a class="report-link" href="adaptive-lighting-project.html">Read the lighting controller report</a>
                 </div>
             </article>
