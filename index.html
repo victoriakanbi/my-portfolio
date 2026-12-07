@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Victor Akanbi’s electrical engineering portfolio, featuring embedded systems, circuit design, and prototype testing.">
-    <title>Victor Iyanuoluwa Akanbi | Electrical Engineering Portfolio</title>
+    <meta name="description" content="Victor Akanbi, TCU engineering student. Power electronics, PCB design, and embedded systems. Open to engineering internships.">
+    <title>Victor Akanbi | Engineering Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
@@ -23,13 +23,16 @@
             </nav>
         </div>
     </header>
-    <main id="main" tabindex="-1" class="shell">
+    <main id="main" class="shell" tabindex="-1">
         <section id="about" class="intro" aria-labelledby="intro-title">
             <div class="intro-copy">
-                <p class="eyebrow">Electrical Engineering · TCU 2028</p>
-                <h1 id="intro-title">Victor Akanbi</h1>
-                <p>Hi, My name is Victor. I’m a junior student majoring in Electrical Engineering at TCU. I love the process of building things from the ground up. I am motivated by a genuine curiosity for how and why things work and also a goal to work on technology that solves real-world problems.</p>
-                <a class="button" href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
+                <h1 id="intro-title">Hi, I’m Victor.</h1>
+                <p>I’m a junior engineering student at Texas Christian University with an electrical engineering focus (Class of 2028). I like building circuits from the ground up, from simulating the design to troubleshooting it on the bench.</p>
+                <p class="availability">Open to internships in power electronics, hardware, and embedded systems.</p>
+                <div class="intro-links">
+                    <a href="mailto:victor.i.akanbi@tcu.edu">Email me</a>
+                    <a href="https://www.linkedin.com/in/elevated-via">LinkedIn</a>
+                </div>
             </div>
             <figure class="portrait">
                 <picture>
@@ -41,74 +44,101 @@
         </section>
 
         <section id="projects" class="home-section" aria-labelledby="projects-title">
-            <h2 id="projects-title">Personal projects</h2>
-            <div class="project-grid">
-                <a class="project-card" href="motor-speed-controller-project.html">
-                    <picture>
-                        <source srcset="motor-controller-preview.webp" type="image/webp">
-                        <img src="top_pic_motor_speed_controller.jpg" alt="Motor controller prototype with illuminated LEDs" width="4571" height="4839" loading="lazy">
-                    </picture>
-                    <div class="card-body">
-                        <h3>Proximity Driven PID Motor Controller</h3>
-                        <p>Contactless speed modulation system with ultrasonic distance sensing, PID-based rate smoothing, and L293D motor driver.</p>
-                        <span class="card-action">View project <span aria-hidden="true">↗</span></span>
+            <h2 id="projects-title">Projects</h2>
+            <article id="power-supply" class="flagship" aria-labelledby="power-supply-title">
+                <p class="project-status">In development</p>
+                <h3 id="power-supply-title">Intelligent Programmable DC Power Supply</h3>
+                <p class="project-lead">I’m developing a digitally controlled, non-isolated buck–boost supply that can take a 12–24 V DC input, with laptop adapter compatibility and adjustable output voltage and current as design goals.</p>
+                <figure class="concept">
+                    <ol aria-label="Proposed power path">
+                        <li><strong>12–24 V DC</strong><span>Target input range</span></li>
+                        <li><strong>Buck–boost stage</strong><span>Digitally controlled</span></li>
+                        <li><strong>Programmable DC</strong><span>Voltage and current settings</span></li>
+                    </ol>
+                    <figcaption>Concept diagram · Proposed power path</figcaption>
+                </figure>
+                <dl class="engineering-notes">
+                    <div>
+                        <dt>Design question</dt>
+                        <dd>Can adaptive switching frequency balance conversion efficiency, voltage ripple, and transient response as input and load conditions change?</dd>
                     </div>
-                </a>
-                <a class="project-card" href="adaptive-lighting-project.html">
-                    <picture>
+                    <div>
+                        <dt>In development</dt>
+                        <dd>Power-stage architecture, MOSFET and passive selection, current limiting, short-circuit protection, and real-time voltage, current, and power monitoring.</dd>
+                    </div>
+                    <div>
+                        <dt>Next steps</dt>
+                        <dd>Validate the design in LTspice and Simulink, then move to PCB implementation.</dd>
+                    </div>
+                </dl>
+            </article>
+
+            <article class="project-row">
+                <figure>
+                    <a href="motor-speed-controller-project.html#demonstration" aria-label="See the motor controller demonstration">
+                        <picture>
+                            <source srcset="motor-controller-preview.webp" type="image/webp">
+                            <img src="top_pic_motor_speed_controller.jpg" alt="Motor controller prototype with illuminated LEDs" width="4571" height="4839" loading="lazy">
+                        </picture>
+                    </a>
+                    <figcaption>Motor controller prototype</figcaption>
+                </figure>
+                <div>
+                    <h3>Proximity Driven PID Motor Controller</h3>
+                    <p>I built a contactless controller that uses ultrasonic distance sensing and an L293D motor driver. PID rate smoothing slows the motor as an object approaches the target point.</p>
+                    <p>To stabilize the fan at a fixed distance, I handled missed echoes, bounded sensor readings, and calculated the derivative from position changes.</p>
+                    <a class="report-link" href="motor-speed-controller-project.html">Read the motor controller report</a>
+                </div>
+            </article>
+
+            <article class="project-row">
+                <figure>
+                    <a href="adaptive-lighting-project.html#validation" aria-label="See the lighting controller demonstration">
                         <img src="top-banner.jpg" alt="Breadboard and microcontroller for the automated lighting system" width="1418" height="993" loading="lazy">
-                    </picture>
-                    <div class="card-body">
-                        <h3>Automated Ambient Light Control System</h3>
-                        <p>Designed a system that responds in real-time to the lighting conditions of its environment.</p>
-                        <span class="card-action">View project <span aria-hidden="true">↗</span></span>
-                    </div>
-                </a>
-            </div>
+                    </a>
+                    <figcaption>Lighting controller on the breadboard</figcaption>
+                </figure>
+                <div>
+                    <h3>Automated Ambient Light Control System</h3>
+                    <p>I built a circuit that dims an LED as the room gets brighter and turns it up as the room gets darker. An ATmega328P reads the light sensor and adjusts the output with PWM.</p>
+                    <p>I calibrated the thresholds in the Serial Monitor and tuned the loop to smooth out light sensor fluctuations.</p>
+                    <a class="report-link" href="adaptive-lighting-project.html">Read the lighting controller report</a>
+                </div>
+            </article>
         </section>
 
         <section id="skills" class="home-section" aria-labelledby="skills-title">
-            <h2 id="skills-title">Technical &amp; soft skills</h2>
-            <div class="skills-grid">
+            <h2 id="skills-title">Technical skills</h2>
+            <dl class="engineering-notes skills-list">
                 <div>
-                    <h3>Technical skills</h3>
-                    <ul class="skill-list">
-                        <li>Altium (Certified)</li>
-                        <li>PCB Design</li>
-                        <li>KiCAD</li>
-                        <li>Circuit Simulation</li>
-                        <li>LTspice</li>
-                        <li>Microcontrollers &amp; Embedded Systems</li>
-                        <li>Prototyping &amp; Soldering</li>
-                        <li>C++</li>
-                        <li>Python</li>
-                        <li>Matlab</li>
-                        <li>Autodesk Inventor</li>
-                        <li>Microsoft Office suite</li>
-                    </ul>
+                    <dt>Power electronics &amp; circuits</dt>
+                    <dd>DC–DC conversion (buck, boost, buck–boost), analog and mixed-signal circuits, MOSFET switching, PWM, PID control, and battery management and cell protection fundamentals.</dd>
                 </div>
                 <div>
-                    <h3>Soft skills</h3>
-                    <ul class="skill-list">
-                        <li>Problem-solving</li>
-                        <li>Teamwork</li>
-                        <li>Adaptability</li>
-                        <li>Communication</li>
-                        <li>Leadership potential</li>
-                        <li>Time management</li>
-                    </ul>
+                    <dt>PCB design &amp; simulation</dt>
+                    <dd>Altium Designer (PCB Design Certificate), KiCad, LTspice, MATLAB/Simulink, AutoCAD, and Autodesk Inventor.</dd>
                 </div>
-            </div>
+                <div>
+                    <dt>Embedded systems</dt>
+                    <dd>C/C++, Python, ATmega328P, embedded firmware, and UART, SPI, I²C, and CAN fundamentals.</dd>
+                </div>
+                <div>
+                    <dt>Bench work &amp; documentation</dt>
+                    <dd>Oscilloscopes, DC power supplies, electronic loads, multimeters, soldering, prototyping, fault diagnosis, thermal dissipation, material properties, stress analysis, engineering documentation, BOMs, and Microsoft Office.</dd>
+                </div>
+            </dl>
+            <p class="skills-note"><strong>Professional skills</strong> · Problem-solving, teamwork, adaptability, communication, leadership potential, and time management.</p>
         </section>
 
-        <section id="contact" class="contact-panel" aria-labelledby="contact-title">
+        <section id="contact" class="home-section contact-panel" aria-labelledby="contact-title">
             <div>
                 <h2 id="contact-title">Let’s connect</h2>
-                <p>Currently seeking internships or research opportunities in power systems or/and embedded design.</p>
+                <p>I’m open to engineering internships and research opportunities in power systems and embedded design.</p>
             </div>
             <address>
                 <a href="mailto:victor.i.akanbi@tcu.edu">victor.i.akanbi@tcu.edu</a>
                 <a href="tel:+16824150074">+1 (682) 415-0074</a>
+                <a href="https://www.linkedin.com/in/elevated-via">LinkedIn</a>
             </address>
         </section>
     </main>
