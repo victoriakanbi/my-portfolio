@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Technical Report | Proximity Driven PID Motor Controller</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <script>
     MathJax = {
       tex: {
@@ -14,232 +13,63 @@
     };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-    <style>
-        :root {
-            --bg-color: #0a0a0a;
-            --text-color: #e0e0e0;
-            --accent-color: #00ff41;
-            --dim-accent: rgba(0, 255, 65, 0.1);
-            --font-sub: 'Space Mono', monospace;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html, body {
-            margin: 0; padding: 0; min-height: 100%;
-            font-family: var(--font-sub);
-            background-color: var(--bg-color); color: var(--text-color);
-            background-image: 
-                linear-gradient(var(--dim-accent) 1px, transparent 1px),
-                linear-gradient(90deg, var(--dim-accent) 1px, transparent 1px);
-            background-size: 40px 40px;
-            line-height: 1.6;
-            overflow-x: hidden;
-            width: 100%;
-        }
-
-        p, li, td, th, h1, h2, h3, h4, span {
-            overflow-wrap: break-word;
-            word-wrap: break-word;
-            word-break: break-word;
-        }
-
-        .nav-section-link {
-            color: #888;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 0.8rem;
-            letter-spacing: 1px;
-            transition: color 0.2s ease;
-        }
-        .nav-section-link:hover {
-            color: var(--accent-color);
-        }
-
-        .container { 
-            max-width: 1000px; 
-            margin: 20px auto;
-            background: rgba(0,0,0,0.9); 
-            padding: 5%; 
-            border: 1px solid var(--accent-color); 
-            box-shadow: 0 0 20px rgba(0, 255, 65, 0.1); 
-            box-sizing: border-box;
-            width: 100%;
-            overflow-x: hidden;
-        }
-        
-        .hero-banner-svg {
-            width: 100%;
-            border: 1px solid var(--accent-color);
-            margin-bottom: 30px;
-            overflow: hidden;
-            background: #050505;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px 0;
-        }
-
-        header { border-bottom: 2px solid var(--accent-color); margin-bottom: 40px; padding-bottom: 20px; }
-        .back-link { text-decoration: none; color: var(--accent-color); font-weight: bold; font-size: 0.8rem; letter-spacing: 1px; }
-
-        h1 { color: var(--accent-color); font-size: clamp(1.4rem, 4.5vw, 2.3rem); margin-top: 10px; line-height: 1.2; }
-        h2 { color: var(--accent-color); font-size: clamp(1.1rem, 3vw, 1.4rem); border-bottom: 1px solid var(--dim-accent); padding-bottom: 5px; margin-top: 40px; }
-        
-        /* Table Responsiveness */
-        .table-wrapper {
-            width: 100%;
-            overflow-x: auto;
-            margin: 20px 0;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 500px; }
-        th { background: var(--dim-accent); color: var(--accent-color); text-align: left; padding: 12px; border: 1px solid var(--dim-accent); }
-        td { padding: 12px; border: 1px solid var(--dim-accent); vertical-align: top; }
-
-        ul { list-style: none; padding-left: 0; }
-        ul li { position: relative; padding-left: 30px; margin-bottom: 15px; }
-        ul li::before { content: ">"; position: absolute; left: 0; color: var(--accent-color); font-weight: bold; }
-
-        .media-container { 
-            background: #151515; 
-            border: 1px solid #333; 
-            margin: 20px 0; 
-            overflow: hidden; 
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .media-container img, .media-container video, .media-container svg {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .code-block { background: #050505; border-left: 3px solid var(--accent-color); padding: 15px; color: var(--accent-color); overflow-x: auto; margin: 20px 0; font-size: 0.85rem; }
-        
-        .equation-box {
-            text-align: center;
-            padding: 20px 10px;
-            background: rgba(0, 255, 65, 0.05);
-            border: 1px dashed var(--accent-color);
-            margin: 20px 0;
-            font-size: 1.05rem;
-            overflow-x: auto !important;
-            max-width: 100% !important;
-            box-sizing: border-box;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        mjx-container[jax="CHTML"][display="true"] {
-            display: block;
-            text-align: center;
-            margin: 0.5em 0;
-            overflow-x: auto !important;
-            max-width: 100% !important;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .prototype-photo {
-            max-width: 50%;
-            height: auto;
-            border: 1px solid var(--dim-accent);
-            display: block;
-            margin: 0 auto;
-        }
-
-        footer { border-top: 1px solid var(--dim-accent); padding: 40px 0; font-size: 0.7rem; color: #555; }
-
-        /* Mobile Specific Tweaks */
-        @media (max-width: 600px) {
-            .container {
-                margin: 0;
-                border: none;
-                padding: 15px;
-            }
-            .hero-image-container {
-                max-height: 180px !important;
-                max-width: 100% !important;
-            }
-            .prototype-photo {
-                max-width: 95% !important;
-            }
-            .nav-bar-container {
-                overflow-x: auto;
-                white-space: nowrap;
-                flex-wrap: nowrap !important;
-                padding-bottom: 10px;
-                -webkit-overflow-scrolling: touch;
-            }
-            .nav-section-link, .back-link {
-                font-size: 0.75rem;
-            }
-            .equation-box {
-                padding: 15px 10px;
-                font-size: 0.85rem;
-            }
-            .code-block pre {
-                font-size: 0.75rem;
-            }
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
-
-<div class="container">
-    <nav class="nav-bar-container" style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 25px; border-bottom: 1px solid var(--dim-accent); padding-bottom: 15px; align-items: center;">
-        <a href="index.html" class="back-link" style="margin-right: 5px;">&lt; [HOME]</a>
-        <span style="color: #444;">|</span>
-        <a href="#summary" class="nav-section-link">01_SUMMARY</a>
-        <a href="#architecture" class="nav-section-link">02_HARDWARE</a>
-        <a href="#software" class="nav-section-link">03_SOFTWARE</a>
-        <a href="#demonstration" class="nav-section-link">04_DEMO</a>
-        <a href="#failures-challenges" class="nav-section-link">05_CHALLENGES</a>
-        <a href="#applications" class="nav-section-link">06_APPLICATIONS</a>
-        <a href="#budget-enhancements" class="nav-section-link">07_FUTURE</a>
-    </nav>
-
-    <div class="hero-image-container" style="width: 100%; max-width: 700px; border: 1px solid var(--accent-color); margin: 0 auto 30px auto; overflow: hidden; display: flex; max-height: 240px;">
-        <img src="top_pic_motor_speed_controller.jpg" alt="Proximity Driven PID Motor Controller Banner" style="width: 100%; height: auto; object-fit: cover; display: block;">
-    </div>
-    
-    <header>
-        <h1>Proximity Driven PID Motor Controller</h1>
-        <p>Real-time contactless speed modulation using ultrasonic distance feedback and PID rate-smoothing control.</p>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="shell site-bar">
+            <a href="index.html" class="wordmark">Victor Akanbi</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="index.html#projects">Projects</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+        </div>
     </header>
-
+    <main id="main" tabindex="-1" class="shell report">
+        <a class="back-link" href="index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+        <header class="report-intro">
+            <h1>Proximity Driven PID Motor Controller</h1>
+            <p>Real-time contactless speed modulation using ultrasonic distance feedback and PID rate-smoothing control.</p>
+        </header>
+        <div class="hero-image-container">
+            <img srcset="motor-controller-preview.webp 1134w, top_pic_motor_speed_controller.jpg 4571w" sizes="(max-width: 60rem) 100vw, 60rem" src="top_pic_motor_speed_controller.jpg" width="4571" height="4839" alt="Proximity Driven PID Motor Controller Banner">
+        </div>
+        <nav class="report-nav" aria-label="On this page">
+            <a href="#summary">Summary</a>
+            <a href="#architecture">Hardware</a>
+            <a href="#software-implementation">Software</a>
+            <a href="#demonstration">Demonstration</a>
+            <a href="#failures-challenges">Challenges</a>
+            <a href="#applications">Applications</a>
+            <a href="#budget-enhancements">Future work</a>
+        </nav>
+        <article class="report-body">
     <section id="summary">
-        <h2>01 // Project Summary</h2>
+        <h2>Project Summary</h2>
         <p>This project is a system designed to dynamically change a motor’s speed based on an object’s proximity to a defined target point.</p>
         <p>The idea behind this is simple: When an object is “far away” (e.g., 60.0 cm), I want my motor to spin faster, and as the object moves closer to my adjustable target point, I want it to decrease its speed smoothly.</p>
         <p>This project matters because it highlights my understanding of real-time automation using PID control theory as well as my ability to successfully implement it.</p>
     </section>
 
     <section id="architecture">
-        <h2>02 // System Architecture &amp; Circuit Schematics</h2>
+        <h2>System Architecture &amp; Circuit Schematics</h2>
         
         <div class="media-container">
-            <img src="schematics_motor_speed_controller.jpg" alt="Circuit Schematic - Designed in KiCAD by me" style="max-width: 100%; height: auto; border: 1px solid var(--dim-accent);">
-            <p style="font-size: 0.9rem; color: var(--accent-color); font-weight: bold; text-align: center; margin-top: 15px; letter-spacing: 1px;">Designed in KiCAD by me</p>
+            <img src="schematics_motor_speed_controller.jpg" alt="Circuit Schematic - Designed in KiCAD by me">
+            <p>Designed in KiCAD by me</p>
         </div>
 
-        <h3 style="color: var(--accent-color); margin-top: 40px; font-size: 1.2rem;">System Architecture</h3>
-        <div class="table-wrapper">
+        <h3 id="architecture-table-title">System Architecture</h3>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="architecture-table-title">
             <table>
                 <thead>
                     <tr>
-                        <th style="width: 35%;">Component</th>
-                        <th style="width: 65%;">Use</th>
+                        <th>Component</th>
+                        <th>Use</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -277,9 +107,10 @@
     </section>
 
     <section id="software-implementation">
-        <h2>03 // Software Implementation in the Speed Controller</h2>
+        <span id="software" class="anchor-alias" aria-hidden="true"></span>
+        <h2>Software Implementation in the Speed Controller</h2>
         
-        <h3 style="color: var(--accent-color); margin-top: 25px; font-size: 1.1rem;">1. Calculating the Error</h3>
+        <h3>1. Calculating the Error</h3>
         <p>I defined my error as</p>
         <div class="equation-box">
             \[ e(t) = \text{Current Distance} - \text{Target Distance} \]
@@ -287,19 +118,19 @@
         <p>If my target is 5cm, and the sensor reads 20cm, the error is +15 cm. The motor needs to spin faster to respond to the distance.</p>
         <p>If that object is right at 5cm, the error is 0cm. The motor needs to stop because the target has been met.</p>
 
-        <h3 style="color: var(--accent-color); margin-top: 35px; font-size: 1.1rem;">2. P, I, D Breakdown</h3>
+        <h3>2. P, I, D Breakdown</h3>
         <p>To calculate the exact speed command (PWM output from 0 to 255), my code adds together three mathematical terms:</p>
         <div class="equation-box">
             \[ \text{Output}(t) = P(t) + I(t) + D(t) \]
         </div>
 
-        <h4 style="color: var(--accent-color); margin-top: 25px; font-size: 1.0rem;">a. The Proportional term (\(P\))</h4>
+        <h4>a. The Proportional term (\(P\))</h4>
         <div class="equation-box">
             \[ P = K_p \times e(t) \]
         </div>
         <p>This term’s purpose is to look at where the object is at the moment (present) and react accordingly. When an object has a large error (far away), \(P\) produces a large output to accelerate the motor.</p>
 
-        <h4 style="color: var(--accent-color); margin-top: 25px; font-size: 1.0rem;">b. The Integral Term (\(I\))</h4>
+        <h4>b. The Integral Term (\(I\))</h4>
         <div class="equation-box">
             \[ I = K_i \times \int_{0}^{t} e(\tau) \, d\tau \simeq K_i \times \sum (e(t) \times \Delta t) \]
         </div>
@@ -313,13 +144,13 @@ errorIntegral = constrain(errorIntegral, -50.0, 50.0);
 </pre>
         </div>
 
-        <h4 style="color: var(--accent-color); margin-top: 25px; font-size: 1.0rem;">c. The Derivative Term (\(D\))</h4>
+        <h4>c. The Derivative Term (\(D\))</h4>
         <div class="equation-box">
             \[ D = K_d \times \frac{de(t)}{dt} \simeq K_d \times \frac{e(t) - e(t - \Delta t)}{\Delta t} \]
         </div>
         <p>\(D\) measures how fast the distance is moving toward or closing in on the target. If an object is moving toward the target rapidly, the rate of change \(\Delta e / \Delta t\) becomes a negative slope. This causes \(D\) to produce a negative counter-force which effectively acts as a &ldquo;brake&rdquo; to the system. \(D\) prevents the motor from changing too aggressively.</p>
 
-        <h3 style="color: var(--accent-color); margin-top: 35px; font-size: 1.1rem;">3. Math to Motor Output</h3>
+        <h3>3. Math to Motor Output</h3>
         <p>My code calculates the raw value</p>
         <div class="equation-box">
             \[ \text{PID Output} = P + I + D \]
@@ -329,12 +160,12 @@ errorIntegral = constrain(errorIntegral, -50.0, 50.0);
             \[ \text{PWM} = \text{constrain}(\text{PID Output}, 0, 255) \]
         </div>
 
-        <h3 style="color: var(--accent-color); margin-top: 35px; font-size: 1.1rem;">4. Complete C++ Implementation Code</h3>
-        <details style="background: #050505; border: 1px solid var(--accent-color); padding: 15px; margin: 20px 0; border-radius: 4px; cursor: pointer;">
-            <summary style="color: var(--accent-color); font-weight: bold; font-family: var(--font-sub); font-size: 0.9rem; user-select: none;">
-                [+] CLICK TO EXPAND / COLLAPSE FULL C++ SOURCE CODE
+        <h3>4. Complete C++ Implementation Code</h3>
+        <details>
+            <summary>
+                Full C++ source code
             </summary>
-            <div class="code-block" style="border-left: none; padding: 15px 0 0 0; margin: 0;">
+            <div class="code-block">
 <pre>
 #include &lt;Wire.h&gt;
 #include &lt;LiquidCrystal_I2C.h&gt;
@@ -506,72 +337,77 @@ void loop() {
 
     <!-- HARDWARE DEMONSTRATION & PROTOTYPE MEDIA -->
     <section id="demonstration">
-        <h2>// Hardware Demonstration &amp; Prototype</h2>
+        <h2>Hardware Demonstration &amp; Prototype</h2>
         
         <div class="media-container">
-            <h3 style="color: var(--accent-color); margin-bottom: 15px; font-size: 1.1rem; width: 100%; text-align: left;">Live Video Demonstration</h3>
-            <video controls preload="metadata" style="width: 100%; max-height: 500px; border: 1px solid var(--accent-color);">
+            <h3>Live Video Demonstration</h3>
+            <video controls preload="metadata">
                 <source src="video_motor_speed_controller.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
-            <p style="font-size: 0.85rem; color: #888; margin-top: 10px;">Demonstration of real-time proximity-modulated motor speed regulation and PID rate smoothing.</p>
+            <p>Demonstration of real-time proximity-modulated motor speed regulation and PID rate smoothing.</p>
         </div>
 
-        <div class="media-container" style="margin-top: 25px;">
+        <div class="media-container">
             <img src="photo_1_motor_speed_controller.jpg" alt="Physical Hardware Setup" class="prototype-photo">
-            <p style="font-size: 0.8rem; color: #888; margin-top: 10px; text-align: center;">Hardware Prototype Setup</p>
+            <p>Hardware Prototype Setup</p>
         </div>
+        <figure class="media-container">
+            <a href="photo_2_motor_speed_controller.jpg">
+                <img src="motor-prototype-preview.webp" width="675" height="1200" alt="Alternate view of the motor controller on the workbench" loading="lazy">
+            </a>
+            <figcaption>Motor controller prototype from another angle · <a href="photo_2_motor_speed_controller.jpg">Full-size photo</a></figcaption>
+        </figure>
     </section>
 
     <section id="failures-challenges">
-        <h2>04 // Failures, Challenges &amp; Solutions</h2>
+        <h2>Failures, Challenges &amp; Solutions</h2>
         <ul>
             <li>
                 <strong>1: Getting the 74HC595 Shift Register &amp; LED Bar Graph to work</strong>
-                <p style="margin-top: 10px; margin-bottom: 8px;"><em>Problem:</em> I faced challenges both in the software part and hardware part. In the hardware, the LEDs wouldn't turn on in the testing phase, For the software, this was my first time using this component so I didn't know how to code it in C++</p>
-                <p style="margin-top: 8px; margin-bottom: 0;"><em>Solution:</em> For the hardware, it turned out that a couple of LEDs were wired wrongly so I had to go back and fixed the shorted circuit and eventually the LEDs turned on in the testing phase, For the software part, I watched youtube videos, get help from reddit posts and eventually understood the component enough to write a functional code.</p>
+                <p><em>Problem:</em> I faced challenges both in the software part and hardware part. In the hardware, the LEDs wouldn't turn on in the testing phase, For the software, this was my first time using this component so I didn't know how to code it in C++</p>
+                <p><em>Solution:</em> For the hardware, it turned out that a couple of LEDs were wired wrongly so I had to go back and fixed the shorted circuit and eventually the LEDs turned on in the testing phase, For the software part, I watched youtube videos, get help from reddit posts and eventually understood the component enough to write a functional code.</p>
             </li>
-            <li style="margin-top: 25px;">
+            <li>
                 <strong>2: Motor Friction</strong>
-                <p style="margin-top: 10px; margin-bottom: 8px;"><em>Problem:</em> The Motor wasn't spinning at some PWM because it couldn't overcome friction.</p>
-                <p style="margin-top: 8px; margin-bottom: 0;"><em>Solution:</em> I had to introduce a minPWM variable to the code to set a minimum threshold so that the motor can spin.</p>
+                <p><em>Problem:</em> The Motor wasn't spinning at some PWM because it couldn't overcome friction.</p>
+                <p><em>Solution:</em> I had to introduce a minPWM variable to the code to set a minimum threshold so that the motor can spin.</p>
             </li>
-            <li style="margin-top: 25px;">
+            <li>
                 <strong>3: Ultrasonic Sensor Jitter Readings</strong>
-                <p style="margin-top: 10px; margin-bottom: 8px;"><em>Problem:</em> The ultrasonic sensor is prone to jitter readings that causes the fan to have an unstable speed at a fixed location</p>
-                <p style="margin-top: 8px; margin-bottom: 0;"><em>Solution:</em> I implemented three software filters: A timeout fallback that holds on to the last known distance reading whenever pulseIn() misses an echo, Bounding the ranges to be between 2 - 60 cm, Calculating the derivative based on the physical position delta rather than raw error making the motor stable.</p>
+                <p><em>Problem:</em> The ultrasonic sensor is prone to jitter readings that causes the fan to have an unstable speed at a fixed location</p>
+                <p><em>Solution:</em> I implemented three software filters: A timeout fallback that holds on to the last known distance reading whenever pulseIn() misses an echo, Bounding the ranges to be between 2 - 60 cm, Calculating the derivative based on the physical position delta rather than raw error making the motor stable.</p>
             </li>
         </ul>
     </section>
 
     <section id="applications">
-        <h2>05 // Real-World Applications</h2>
+        <h2>Real-World Applications</h2>
         <ul>
             <li>
                 <strong>1. Self-Driving Cars</strong>
-                <p style="margin-top: 5px; margin-bottom: 0;">A self-driving car can use this type of technology to make sure a car follow a fixed distance from the car in front of them and if there happens to be a car approaching right out of no where, the system can apply an auto-brake to safely stop the car, avoiding accident and jerking.</p>
+                <p>A self-driving car can use this type of technology to make sure a car follow a fixed distance from the car in front of them and if there happens to be a car approaching right out of no where, the system can apply an auto-brake to safely stop the car, avoiding accident and jerking.</p>
             </li>
-            <li style="margin-top: 20px;">
+            <li>
                 <strong>2. Operating Dangerous Industrial Equipment</strong>
-                <p style="margin-top: 5px; margin-bottom: 0;">Heavy industrial machinery, like robotic arms and CNC cutting mills, can use this technology to create a dynamic safety zones around the machine so that if a worker gets too close to a hazard zone, the system smoothly decrease motor speeds rather than forcing a violent emergency stop that could damage the work/machine. This keeps both the operator and equipment safe</p>
+                <p>Heavy industrial machinery, like robotic arms and CNC cutting mills, can use this technology to create a dynamic safety zones around the machine so that if a worker gets too close to a hazard zone, the system smoothly decrease motor speeds rather than forcing a violent emergency stop that could damage the work/machine. This keeps both the operator and equipment safe</p>
             </li>
-            <li style="margin-top: 20px;">
+            <li>
                 <strong>3. Warehouse Automated Guided Vehicles (AGVs)</strong>
-                <p style="margin-top: 5px; margin-bottom: 0;">Autonomous mobile robots that move inventory through fulfillment warehouses can use this technology to navigate through aisles. When the robot is approaching a charging dock, human worker, or storage shelf, or any obstacle, the controller will dynamically adjust its wheels to make sure the robot slow down smoothly and parks at the exact location without bumping into any obstacle.</p>
+                <p>Autonomous mobile robots that move inventory through fulfillment warehouses can use this technology to navigate through aisles. When the robot is approaching a charging dock, human worker, or storage shelf, or any obstacle, the controller will dynamically adjust its wheels to make sure the robot slow down smoothly and parks at the exact location without bumping into any obstacle.</p>
             </li>
         </ul>
     </section>
 
     <section id="budget-enhancements">
-        <h2>06 // What I Would Have Done If I Had More Budget</h2>
+        <h2>What I Would Have Done If I Had More Budget</h2>
         <p>If I had more budget I would have built a vertical tube where the motor's fan actively blows an object like a lightweight ball or paper to hold it at a targeted height. The ultrasonic sensor would track the object's live position in real time, and the PID loop would continuously adjust the fan speed against gravity to maintain an adjustable target distance.</p>
     </section>
-
-    <footer>
-        <p>VICTOR IYANUOLUWA AKANBI</p>
-        <p>ELECTRICAL ENGINEERING | TCU 2028</p>
+        </article>
+    </main>
+    <footer class="shell site-footer">
+        <p>Victor Iyanuoluwa Akanbi</p>
+        <p>Electrical Engineering · TCU 2028</p>
     </footer>
-</div>
-
 </body>
 </html>

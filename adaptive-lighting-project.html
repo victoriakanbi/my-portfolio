@@ -4,174 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Technical Report | Automated Ambient Light Control</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #0a0a0a;
-            --text-color: #e0e0e0;
-            --accent-color: #00ff41;
-            --dim-accent: rgba(0, 255, 65, 0.1);
-            --font-sub: 'Space Mono', monospace;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        html, body {
-            margin: 0; padding: 0; min-height: 100%;
-            font-family: var(--font-sub);
-            background-color: var(--bg-color); color: var(--text-color);
-            background-image: 
-                linear-gradient(var(--dim-accent) 1px, transparent 1px),
-                linear-gradient(90deg, var(--dim-accent) 1px, transparent 1px);
-            background-size: 40px 40px;
-            line-height: 1.6;
-        }
-
-        .nav-section-link {
-            color: #888;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 0.8rem;
-            letter-spacing: 1px;
-            transition: color 0.2s ease;
-        }
-        .nav-section-link:hover {
-            color: var(--accent-color);
-        }
-
-        .container { 
-            max-width: 1000px; 
-            margin: 20px auto; /* Reduced margin for better fit */
-            background: rgba(0,0,0,0.9); 
-            padding: 5%; /* Fluid padding */
-            border: 1px solid var(--accent-color); 
-            box-shadow: 0 0 20px rgba(0, 255, 65, 0.1); 
-            box-sizing: border-box; /* Ensures padding doesn't affect width */
-        }
-        
-        .hero-image-container {
-            width: 100%;
-            border: 1px solid var(--accent-color);
-            margin-bottom: 30px;
-            overflow: hidden;
-            display: flex;
-        }
-
-        .hero-image-container img {
-            width: 100%;
-            height: auto;
-            display: block;
-            object-fit: cover;
-        }
-
-        header { border-bottom: 2px solid var(--accent-color); margin-bottom: 40px; padding-bottom: 20px; }
-        .back-link { text-decoration: none; color: var(--accent-color); font-weight: bold; font-size: 0.8rem; letter-spacing: 1px; }
-
-        h1 { color: var(--accent-color); font-size: clamp(1.5rem, 5vw, 2.5rem); margin-top: 10px; line-height: 1.2; }
-        h2 { color: var(--accent-color); font-size: clamp(1.1rem, 3vw, 1.4rem); border-bottom: 1px solid var(--dim-accent); padding-bottom: 5px; margin-top: 40px; }
-        
-        /* Table Responsiveness */
-        .table-wrapper {
-            width: 100%;
-            overflow-x: auto;
-            margin: 20px 0;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 500px; }
-        th { background: var(--dim-accent); color: var(--accent-color); text-align: left; padding: 12px; border: 1px solid var(--dim-accent); }
-        td { padding: 12px; border: 1px solid var(--dim-accent); vertical-align: top; }
-
-        ul { list-style: none; padding-left: 0; }
-        ul li { position: relative; padding-left: 30px; margin-bottom: 15px; }
-        ul li::before { content: ">"; position: absolute; left: 0; color: var(--accent-color); font-weight: bold; }
-
-        .media-container { 
-            background: #151515; 
-            border: 1px solid #333; 
-            margin: 20px 0; 
-            overflow: hidden; 
-            display: flex;
-            justify-content: center;
-        }
-
-        .media-container img, .media-container video {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .code-block { background: #050505; border-left: 3px solid var(--accent-color); padding: 15px; color: var(--accent-color); overflow-x: auto; margin: 20px 0; font-size: 0.85rem; }
-        
-        .equation-box {
-            text-align: center;
-            padding: 30px;
-            background: rgba(0, 255, 65, 0.05);
-            border: 1px dashed var(--accent-color);
-            margin: 20px 0;
-        }
-
-        footer { border-top: 1px solid var(--dim-accent); padding: 40px 0; font-size: 0.7rem; color: #555; }
-
-        /* Mobile Specific Tweaks */
-        @media (max-width: 600px) {
-            .container {
-                margin: 0;
-                border: none;
-                padding: 15px;
-            }
-            .hero-image-container {
-                margin: -15px -15px 20px -15px; /* Full bleed on mobile */
-                width: calc(100% + 30px);
-                border: none;
-                border-bottom: 1px solid var(--accent-color);
-            }
-            .nav-bar-container {
-                overflow-x: auto;
-                white-space: nowrap;
-                flex-wrap: nowrap !important;
-                padding-bottom: 10px;
-                -webkit-overflow-scrolling: touch;
-            }
-            .nav-section-link, .back-link {
-                font-size: 0.75rem;
-            }
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
-
-<div class="container">
-    <nav class="nav-bar-container" style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 25px; border-bottom: 1px solid var(--dim-accent); padding-bottom: 15px; align-items: center;">
-        <a href="index.html" class="back-link" style="margin-right: 5px;">&lt; [HOME]</a>
-        <span style="color: #444;">|</span>
-        <a href="#summary" class="nav-section-link">01_SUMMARY</a>
-        <a href="#specs" class="nav-section-link">02_SPECS</a>
-        <a href="#design" class="nav-section-link">03_DESIGN</a>
-        <a href="#validation" class="nav-section-link">04_VALIDATION</a>
-        <a href="#challenges" class="nav-section-link">05_CHALLENGES</a>
-        <a href="#applications" class="nav-section-link">06_APPLICATIONS</a>
-    </nav>
-
-    <div class="hero-image-container">
-        <img src="top-banner.jpg" alt="Automated Ambient Light Control System Overview">
-    </div>
-    
-    <header>
-        <h1>Automated Ambient Light Control System</h1>
-        <p>A system that brightens or dims LED according to the lighting conditions of its environment.</p>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="shell site-bar">
+            <a href="index.html" class="wordmark">Victor Akanbi</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="index.html#projects">Projects</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+        </div>
     </header>
-
+    <main id="main" tabindex="-1" class="shell report">
+        <a class="back-link" href="index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+        <header class="report-intro">
+            <h1>Automated Ambient Light Control System</h1>
+            <p>A system that brightens or dims LED according to the lighting conditions of its environment.</p>
+        </header>
+        <div class="hero-image-container">
+            <img src="top-banner.jpg" width="1418" height="993" alt="Automated Ambient Light Control System Overview">
+        </div>
+        <nav class="report-nav" aria-label="On this page">
+            <a href="#summary">Summary</a>
+            <a href="#specs">Specifications</a>
+            <a href="#design">Design</a>
+            <a href="#validation">Testing</a>
+            <a href="#challenges">Challenges</a>
+            <a href="#applications">Applications</a>
+        </nav>
+        <article class="report-body">
     <section id="summary">
-        <h2>01 // Project Summary</h2>
+        <h2>Project Summary</h2>
         <p>Ambient light changes throughout the day causing inconsistent brightness in a workspace. In this project, I created an automated system that watches the room and dims or brightens the LED inversely to the room's light level. This system maintains a lighting setpoint so that it saves energy consumption for only when it is needed.</p>
     </section>
 
     <section id="specs">
-        <h2>02 // Component Specifications</h2>
-        <div class="table-wrapper">
+        <h2 id="specs-title">Component Specifications</h2>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="specs-title">
             <table>
                 <thead>
                     <tr>
@@ -207,9 +81,9 @@
     </section>
 
     <section id="design">
-        <h2>03 // Theory & Design</h2>
+        <h2>Theory &amp; Design</h2>
         <p>I used a voltage divider to convert the change in resistance from the photoresistor into a change in voltage that the microcontroller could understand. I programmed the system to map the analog input (0-1023) to a brightness level to create an inverse relationship.</p>
-        
+
         <div class="media-container">
             <img src="voltage-divider.png" alt="Voltage Divider Circuit">
         </div>
@@ -251,7 +125,7 @@ void loop() {
   Serial.print(sensorValue);
   Serial.print(" | Brightness: ");
   Serial.println(brightness);
-  
+
   delay(20);
 }
 </pre>
@@ -259,10 +133,10 @@ void loop() {
     </section>
 
     <section id="validation">
-        <h2>04 // Testing and Validation</h2>
+        <h2>Testing and Validation</h2>
         <p><strong>Demonstration Video:</strong></p>
         <div class="media-container">
-            <video controls>
+            <video controls preload="metadata">
                 <source src="video1.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
@@ -275,7 +149,7 @@ void loop() {
     </section>
 
     <section id="challenges">
-        <h2>05 // Challenges I Faced</h2>
+        <h2>Challenges I Faced</h2>
         <ul>
             <li><strong>Coding Inverse Logic:</strong> Programming the C++ <code>map()</code> function required multiple iterations to ensure the LEDs brightened smoothly as the room got darker.</li>
             <li><strong>Signal Jittering:</strong> Ambient light can be unstable. I solved this by implementing constraints and optimizing loop delay.</li>
@@ -285,19 +159,18 @@ void loop() {
     </section>
 
     <section id="applications">
-        <h2>06 // Areas where this can be used</h2>
+        <h2>Areas where this can be used</h2>
         <ul>
             <li><strong>Smart Home Integration:</strong> Adjusting interior lighting to reduce energy waste.</li>
             <li><strong>Public Infrastructure:</strong> Energy-efficient street lights that adjust brightness based on dusk/dawn.</li>
             <li><strong>Automotive Safety:</strong> Auto-dimming dashboard backlighting.</li>
         </ul>
     </section>
-
-    <footer>
-        <p>VICTOR IYANUOLUWA AKANBI</p>
-        <p>ELECTRICAL ENGINEERING | TCU 2028</p>
+        </article>
+    </main>
+    <footer class="shell site-footer">
+        <p>Victor Iyanuoluwa Akanbi</p>
+        <p>Electrical Engineering · TCU 2028</p>
     </footer>
-</div>
-
 </body>
 </html>
