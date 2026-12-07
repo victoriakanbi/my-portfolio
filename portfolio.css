@@ -180,14 +180,16 @@ figcaption { color: var(--muted); font-size: .875rem; }
 }
 .engineering-notes dt { font-weight: 700; }
 .engineering-notes dd { margin: 0; color: var(--muted); }
+.project-brief, .project-row {
+    padding-top: clamp(1.5rem, 4vw, 2.6rem);
+    margin-top: clamp(1.5rem, 4vw, 2.6rem);
+    border-top: 1px solid var(--line);
+}
 .project-row {
     display: grid;
     grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
     align-items: center;
     gap: 1.15rem clamp(1.5rem, 4vw, 3rem);
-    padding-top: clamp(1.5rem, 4vw, 2.6rem);
-    margin-top: clamp(1.5rem, 4vw, 2.6rem);
-    border-top: 1px solid var(--line);
 }
 .portrait, .project-row figure a, .hero-image-container {
     position: relative;
@@ -232,7 +234,8 @@ figcaption { color: var(--muted); font-size: .875rem; }
     object-fit: cover;
 }
 .project-row figcaption { margin-top: .7rem; }
-.project-row h3 { margin-bottom: .7rem; font-size: clamp(1.4rem, 1.12rem + .85vw, 2rem); }
+.project-brief h3, .project-row h3 { font-size: clamp(1.4rem, 1.12rem + .85vw, 2rem); }
+.project-row h3 { margin-bottom: .7rem; }
 .project-row p { color: var(--muted); }
 .skills-list div { grid-template-columns: minmax(11rem, .4fr) minmax(0, 1fr); }
 .skills-note { margin-top: 1.15rem; color: var(--muted); }
